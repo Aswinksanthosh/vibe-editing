@@ -12,6 +12,7 @@ function walk(dir, out = []) {
   for (const name of readdirSync(dir)) {
     if (name === '.git' || name === 'node_modules') continue
     const full = join(dir, name)
+    if (relative(root, full).split('\\').join('/') === 'board/out') continue // private page, never scanned or committed
     if (statSync(full).isDirectory()) walk(full, out)
     else out.push(full)
   }
@@ -31,6 +32,7 @@ const required = [
   'templates/LICENSE.template.md', 'templates/gitignore.template', 'templates/gitattributes.template', 'templates/tests.yml.template',
   'checklists/before-first-push.md', 'checklists/definition-of-done.md', 'checklists/bring-up-to-standard.md',
   'vault/PROTOCOL.md', 'vault/CONTEXT-PRIVATE.template.md', 'vault/projects.template.md',
+  'board/README.md', 'board/build-board.mjs', 'board/build-board.test.mjs', 'board/sample/projects.sample.md', '.gitignore',
 ]
 for (const f of required) if (!existsSync(join(root, f))) bad(`missing file: ${f}`)
 
@@ -43,7 +45,7 @@ for (const f of ['CLAUDE.md', 'GEMINI.md']) {
 }
 
 // 3. Every starter path named in backticks must exist
-const dirs = ['interview/', 'playbooks/', 'templates/', 'checklists/', 'vault/', 'scripts/']
+const dirs = ['interview/', 'playbooks/', 'templates/', 'checklists/', 'vault/', 'scripts/', 'board/']
 for (const f of files.filter((x) => x.endsWith('.md'))) {
   for (const m of text(f).matchAll(/`([A-Za-z0-9_./-]+)`/g)) {
     const p = m[1]
@@ -67,6 +69,10 @@ for (const f of files) {
   for (const [re, what] of patterns) if (re.test(t)) bad(`${rel(f)} contains ${what}`)
   if (rel(f) !== 'LICENSE' && /Aswin|Santhosh/i.test(t) && !/check-starter/.test(rel(f))) bad(`${rel(f)} contains the owner's name: use a {{PLACEHOLDER}}`)
 }
+
+// 4b. The private board page must stay out of git
+const ignore = existsSync(join(root, '.gitignore')) ? text(join(root, '.gitignore')) : ''
+if (!/^board\/out\/?\s*$/m.test(ignore)) bad('.gitignore must list board/out/ (the board page can hold private notes)')
 
 // 5. Licence and version
 const lic = existsSync(join(root, 'LICENSE')) ? text(join(root, 'LICENSE')) : ''

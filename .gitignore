@@ -1,0 +1,3 @@
+# The board page can hold private notes: never commit it.
+board/out/
+node_modules/

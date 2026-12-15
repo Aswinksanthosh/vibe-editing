@@ -1,6 +1,6 @@
-# project-starter
+# project-manager
 
-A guide and template for starting a new project with any AI (Claude, Gemini, others). It keeps your rules in one place, so you never copy rules between chats.
+A guide and template for starting a new project with any AI (Claude, Gemini, others), plus a board page that shows all your projects. It keeps your rules in one place, so you never copy rules between chats.
 
 ## How to use it
 
@@ -22,11 +22,12 @@ To bring an **older project** up to standard, send the project's URL and say: *"
 | `templates/` | Files copied into every new project (README, context.md, HEALTH-CHECK, licence, ...) |
 | `checklists/` | Before the first push, definition of done, bring an old project up to standard |
 | `vault/` | How the AI asks for private facts, and what goes in your private vault repository |
+| `board/` | Builds a private projects board page from your vault list (`board/README.md`) |
 | `scripts/check-starter.mjs` | A self-check for this repo (`node scripts/check-starter.mjs`) |
 
 ## Privacy
 
-This repository is public and holds **no personal data**. Private facts live in your private vault repository, and the AI only asks you for them or reads them there.
+This repository is public and holds **no personal data**. Private facts live in your private vault repository, and the AI only asks you for them or reads them there. The board page is built from the vault's list on your own laptop, shown only over your private network, and never committed here.
 
 ## Licence
 
