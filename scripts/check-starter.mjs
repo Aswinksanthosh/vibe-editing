@@ -12,7 +12,6 @@ function walk(dir, out = []) {
   for (const name of readdirSync(dir)) {
     if (name === '.git' || name === 'node_modules') continue
     const full = join(dir, name)
-    if (relative(root, full).split('\\').join('/') === 'board/out') continue // private page, never scanned or committed
     if (statSync(full).isDirectory()) walk(full, out)
     else out.push(full)
   }
@@ -32,7 +31,6 @@ const required = [
   'templates/LICENSE.template.md', 'templates/gitignore.template', 'templates/gitattributes.template', 'templates/tests.yml.template',
   'checklists/before-first-push.md', 'checklists/definition-of-done.md', 'checklists/bring-up-to-standard.md',
   'vault/PROTOCOL.md', 'vault/CONTEXT-PRIVATE.template.md', 'vault/projects.template.md',
-  'board/README.md', 'board/Build-Board.cmd', 'board/build-board.mjs', 'board/build-board.test.mjs', 'board/sample/projects.sample.md', '.gitignore',
 ]
 for (const f of required) if (!existsSync(join(root, f))) bad(`missing file: ${f}`)
 
@@ -45,11 +43,10 @@ for (const f of ['CLAUDE.md', 'GEMINI.md']) {
 }
 
 // 3. Every starter path named in backticks must exist
-const dirs = ['interview/', 'playbooks/', 'templates/', 'checklists/', 'vault/', 'scripts/', 'board/']
+const dirs = ['interview/', 'playbooks/', 'templates/', 'checklists/', 'vault/', 'scripts/']
 for (const f of files.filter((x) => x.endsWith('.md'))) {
   for (const m of text(f).matchAll(/`([A-Za-z0-9_./-]+)`/g)) {
     const p = m[1]
-    if (p.startsWith('board/out/')) continue // built on the owner's laptop, git-ignored, so not in a fresh checkout
     if (dirs.some((d) => p.startsWith(d)) && !p.endsWith('/') && !existsSync(join(root, p))) bad(`${rel(f)} names a file that does not exist: ${p}`)
   }
 }
@@ -77,10 +74,6 @@ for (const f of files.filter((x) => x.endsWith('.cmd'))) {
   if (b.some((x) => x > 127)) bad(`${rel(f)} must be plain ASCII`)
   if (/[^\r]\n/.test(b.toString('latin1').replace(/^\n/, ''))) bad(`${rel(f)} must use CRLF line ends`)
 }
-
-// 4b. The private board page must stay out of git
-const ignore = existsSync(join(root, '.gitignore')) ? text(join(root, '.gitignore')) : ''
-if (!/^board\/out\/?\s*$/m.test(ignore)) bad('.gitignore must list board/out/ (the board page can hold private notes)')
 
 // 5. Licence and version
 const lic = existsSync(join(root, 'LICENSE')) ? text(join(root, 'LICENSE')) : ''

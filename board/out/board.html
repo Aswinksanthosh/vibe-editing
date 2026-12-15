@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Projects board</title><style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1b1f24;--mute:#5b6570;--line:#d9dee4;--accent:#1f6feb;--warn:#fff4d6;--warnink:#5c4300}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1318;--card:#171c22;--ink:#e8ecf0;--mute:#9aa6b2;--line:#2a323b;--accent:#58a6ff;--warn:#3a2f10;--warnink:#f2d98a}}
+:root[data-theme="dark"]{--bg:#0f1318;--card:#171c22;--ink:#e8ecf0;--mute:#9aa6b2;--line:#2a323b;--accent:#58a6ff;--warn:#3a2f10;--warnink:#f2d98a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1200px;margin:0 auto;padding:16px}
+h1{font-size:1.4rem;margin:.2rem 0}
+.sub{color:var(--mute);font-size:.9rem;margin:0 0 12px}
+.warn{background:var(--warn);color:var(--warnink);border-radius:8px;padding:10px 12px;margin:0 0 16px;font-size:.9rem}
+.open{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 16px}
+.open h2{font-size:1rem;margin:.1rem 0 .3rem}
+.lanes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;align-items:start}
+.lane h2{font-size:.95rem;margin:0 0 8px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:0 0 10px}
+.card h3{font-size:1.05rem;margin:0 0 2px}
+.tag{display:inline-block;font-size:.72rem;border:1px solid var(--line);border-radius:999px;padding:0 8px;margin-right:4px;color:var(--mute)}
+.status{margin:.4rem 0;font-size:.92rem}
+.cap{font-size:.75rem;color:var(--mute);margin:.5rem 0 .1rem;text-transform:uppercase;letter-spacing:.04em}
+ul{margin:.1rem 0;padding-left:1.1rem;font-size:.9rem}
+.none{color:var(--mute);font-size:.88rem;margin:.1rem 0}
+.meta{font-size:.8rem;color:var(--mute);margin-top:.5rem}
+a{color:var(--accent)}
+</style></head><body><main>
+<h1>Projects board</h1>
+<p class="sub">6 projects &middot; built 2026-12-15 20:55 UTC</p>
+<p class="warn">Private page. It can hold personal notes. Open it only over your private network (Tailscale) and never publish it.</p>
+<section class="open"><h2>Open items</h2><ul><li>Make a second copy of the private vault.</li><li>Show the licence change to the owner before pushing, one repo at a time.</li></ul></section>
+<div class="lanes">
+<section class="lane"><h2>Idea (1)</h2><article class="card">
+<h3>Dream App</h3>
+<div><span class="tag">python tool</span><span class="tag">private</span></div>
+<p class="status">only a sketch so far</p>
+<div class="cap">Lately</div><p class="none">No notes found yet</p>
+<div class="cap">Next / open</div><p class="none">Nothing listed</p>
+<p class="meta">Licence: none &middot; Backup: none yet</p>
+
+</article></section>
+<section class="lane"><h2>Building (1)</h2><article class="card">
+<h3>Study Notes</h3>
+<div><span class="tag">notes/guide</span><span class="tag">private</span></div>
+<p class="status">first version, not verified yet</p>
+<div class="cap">Lately</div><p class="none">No notes found yet</p>
+<div class="cap">Next / open</div><p class="none">Nothing listed</p>
+<p class="meta">Licence: none &middot; Backup: GitHub</p>
+
+</article></section>
+<section class="lane"><h2>Working (2)</h2><article class="card">
+<h3>Demo Site</h3>
+<div><span class="tag">static site</span><span class="tag">public</span></div>
+<p class="status">live, used every week</p>
+<div class="cap">Lately</div><ul><li>Added a dark mode.</li><li>Fixed the phone layout on small screens.</li><li>Moved the images into one folder.</li></ul>
+<div class="cap">Next / open</div><ul><li>Add a contact page.</li><li>Write a short guide for visitors.</li></ul>
+<p class="meta">Licence: MIT &middot; Backup: GitHub + yearly copy</p>
+
+</article><article class="card">
+<h3>Phone Remote</h3>
+<div><span class="tag">node tool + phone page</span><span class="tag">public</span></div>
+<p class="status">working; boot menu untested</p>
+<div class="cap">Lately</div><ul><li>Boot menu card added.</li><li>Console got a Clear button.</li></ul>
+<div class="cap">Next / open</div><ul><li>Boot menu not tried on a real laptop yet.</li><li>&lt;script&gt;alert(&#39;not a real note&#39;)&lt;/script&gt;</li></ul>
+<p class="meta">Licence: check &middot; Backup: GitHub</p>
+
+</article></section>
+<section class="lane"><h2>Parked (1)</h2><article class="card">
+<h3>Old Prototype</h3>
+<div><span class="tag">prototype</span><span class="tag">public</span></div>
+<p class="status">old, replaced by Demo Site</p>
+<div class="cap">Lately</div><p class="none">No notes found yet</p>
+<div class="cap">Next / open</div><p class="none">Nothing listed</p>
+<p class="meta">Licence: MIT &middot; Backup: GitHub</p>
+
+</article></section>
+<section class="lane"><h2>Unsorted (1)</h2><article class="card">
+<h3>Strange &lt;b&gt;Name&lt;/b&gt;</h3>
+<div><span class="tag">static site</span><span class="tag">public</span></div>
+<p class="status">small demo</p>
+<div class="cap">Lately</div><p class="none">No notes found yet</p>
+<div class="cap">Next / open</div><p class="none">Nothing listed</p>
+<p class="meta">Licence: none &middot; Backup: GitHub</p>
+
+</article></section>
+</div></main></body></html>

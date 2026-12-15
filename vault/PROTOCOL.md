@@ -5,7 +5,7 @@ The vault is the owner's **private** repository (default name `vault-01`). It ho
 ## What goes in the vault
 - Real names, addresses, device names, IDs, accounts, boot or setup notes.
 - The full history and playbook of each project: `<project>/CONTEXT-PRIVATE.md`.
-- `projects.md`: one line per project (name, repo URL, status, visibility, licence, backup place). The projects board (`board/build-board.mjs`) reads it, so keep the Status column honest and the `## Open items` list short.
+- `projects.md`: one line per project (name, repo URL, status, visibility, licence, backup place). The projects board in the owner's Vibe Hub reads it, so keep the Status column honest and the `## Open items` list short.
 - The NAMES of secrets and where the real values live. Never the values themselves.
 
 ## What never goes anywhere
