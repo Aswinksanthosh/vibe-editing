@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0
+- Board: the builder now writes `board/out/index.html` (the file the Hub serves). New `board/Build-Board.cmd` (one click, ASCII, CRLF). `.gitattributes` keeps `*.cmd` line ends as written.
+- The Hub (vibe-hub) can now show the board over Tailscale: Code, Services, Open Projects board. See `board/README.md`.
+- Self-check also requires every `.cmd` file to be ASCII with CRLF line ends.
+
 ## 0.2.0
 - Renamed the repository from `project-starter` to `project-manager`.
 - New `board/`: builds one self-contained, private projects board page (Idea, Building, Working, Parked) from the vault's `projects.md` and each project's `context.md`. Sample data and tests included. The built page is git-ignored.

@@ -7,7 +7,7 @@
 //   --projects  the private list kept in your vault (a table with a "Project" column)
 //   --repos     a folder holding one clone per project (<folder>/<repo>/context.md), for "lately" and "next" lines
 //   --owner     adds a GitHub link to each card
-//   --out       where to write the page (default: board/out/board.html, which git ignores)
+//   --out       where to write the page (default: board/out/index.html, which git ignores)
 //
 // The page can hold private notes: serve it only over your private network, never publish it.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
@@ -186,7 +186,7 @@ function main() {
     process.exit(1)
   }
   const here = dirname(fileURLToPath(import.meta.url))
-  const out = arg('out') || join(here, 'out', 'board.html')
+  const out = arg('out') || join(here, 'out', 'index.html')
   const { html, rows } = build({ projectsPath, reposDir: arg('repos'), owner: arg('owner') })
   if (!rows.length) {
     console.error('No project table found in that file (it needs a table with a "Project" column).')

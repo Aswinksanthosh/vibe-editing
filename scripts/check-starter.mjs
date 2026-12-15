@@ -32,7 +32,7 @@ const required = [
   'templates/LICENSE.template.md', 'templates/gitignore.template', 'templates/gitattributes.template', 'templates/tests.yml.template',
   'checklists/before-first-push.md', 'checklists/definition-of-done.md', 'checklists/bring-up-to-standard.md',
   'vault/PROTOCOL.md', 'vault/CONTEXT-PRIVATE.template.md', 'vault/projects.template.md',
-  'board/README.md', 'board/build-board.mjs', 'board/build-board.test.mjs', 'board/sample/projects.sample.md', '.gitignore',
+  'board/README.md', 'board/Build-Board.cmd', 'board/build-board.mjs', 'board/build-board.test.mjs', 'board/sample/projects.sample.md', '.gitignore',
 ]
 for (const f of required) if (!existsSync(join(root, f))) bad(`missing file: ${f}`)
 
@@ -49,6 +49,7 @@ const dirs = ['interview/', 'playbooks/', 'templates/', 'checklists/', 'vault/',
 for (const f of files.filter((x) => x.endsWith('.md'))) {
   for (const m of text(f).matchAll(/`([A-Za-z0-9_./-]+)`/g)) {
     const p = m[1]
+    if (p.startsWith('board/out/')) continue // built on the owner's laptop, git-ignored, so not in a fresh checkout
     if (dirs.some((d) => p.startsWith(d)) && !p.endsWith('/') && !existsSync(join(root, p))) bad(`${rel(f)} names a file that does not exist: ${p}`)
   }
 }
@@ -68,6 +69,13 @@ for (const f of files) {
   const t = text(f)
   for (const [re, what] of patterns) if (re.test(t)) bad(`${rel(f)} contains ${what}`)
   if (rel(f) !== 'LICENSE' && /Aswin|Santhosh/i.test(t) && !/check-starter/.test(rel(f))) bad(`${rel(f)} contains the owner's name: use a {{PLACEHOLDER}}`)
+}
+
+// 4a. .cmd files stay plain ASCII with CRLF line ends (Windows cmd.exe breaks on anything else)
+for (const f of files.filter((x) => x.endsWith('.cmd'))) {
+  const b = readFileSync(f)
+  if (b.some((x) => x > 127)) bad(`${rel(f)} must be plain ASCII`)
+  if (/[^\r]\n/.test(b.toString('latin1').replace(/^\n/, ''))) bad(`${rel(f)} must use CRLF line ends`)
 }
 
 // 4b. The private board page must stay out of git

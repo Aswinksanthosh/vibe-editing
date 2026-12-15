@@ -7,10 +7,10 @@ The code is public. The **data is private**: it comes from your vault, and the f
 ## Try it with the sample data
 
 ```bash
-node board/build-board.mjs --projects board/sample/projects.sample.md --repos board/sample/repos --out board/out/board.html
+node board/build-board.mjs --projects board/sample/projects.sample.md --repos board/sample/repos --out board/out/index.html
 ```
 
-Then open `board/out/board.html` in a browser. The sample projects are made up.
+Then open `board/out/index.html` in a browser. The sample projects are made up.
 
 ## Build the real board (on your laptop)
 
@@ -25,7 +25,14 @@ node board/build-board.mjs --projects ../vault-01/projects.md --repos .. --owner
 | `--projects` | the private list in the vault (a table with a `Project` column) |
 | `--repos` | a folder with one clone per project; it reads `<repo>/context.md` for the "Lately" and "Next / open" lines |
 | `--owner` | adds an "Open on GitHub" link to each card |
-| `--out` | where to write the page (default `board/out/board.html`, which git ignores) |
+| `--out` | where to write the page (default `board/out/index.html`, which git ignores) |
+
+## Show it on your phone (Tailscale)
+
+1. Keep `vault-01`, `project-manager` and `vibe-hub` side by side in one folder on the laptop.
+2. Double-click `board/Build-Board.cmd` (or run it in the Hub Console). Add `--owner YOUR-GITHUB-USER` for GitHub links.
+3. In the Hub, open **Code, then Services, then Open Projects board**. The Hub serves the page from `board/out/` and needs your pairing key, like the Diary App.
+4. Rebuild after your notes change (use **Pull all** in the Hub first so the vault and projects are current). The Hub only serves the finished file; it never runs this code.
 
 ## How a card is filled
 
