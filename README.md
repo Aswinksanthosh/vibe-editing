@@ -1,5 +1,7 @@
 # vibe-edit
 
+> This repository is called **vibe-editing** (it moved here from the old `vibe-edit` repository, history kept). The tool itself is still called vibe-edit. The old project-manager starter is frozen inside `archive/`.
+
 Edit videos by talking to Claude, using only free tools, and spend very few tokens.
 
 **Step 1: link or file in, short text report out.** From the laptop (`vibe analyze`) or from your phone (the Vibe Edit page below).
