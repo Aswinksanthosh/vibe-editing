@@ -1,0 +1,11 @@
+out/
+raw/
+exports/
+graphics/work/
+graphics/node_modules/
+.venv/
+__pycache__/
+*.pyc
+cookies.txt
+*.cookies
+*.log
