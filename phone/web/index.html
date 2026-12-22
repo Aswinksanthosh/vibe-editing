@@ -17,6 +17,7 @@
   <button type="button" role="tab" data-tab="projects" aria-selected="true">Projects</button>
   <button type="button" role="tab" data-tab="links" aria-selected="false">Links</button>
   <button type="button" role="tab" data-tab="graphics" aria-selected="false">Graphics</button>
+  <button type="button" role="tab" data-tab="remotion" aria-selected="false">Remotion</button>
 </nav>
 
 <div id="vstick">
@@ -269,6 +270,24 @@
   <div id="vexports"></div>
 </div>
 
+<div id="tab-remotion" hidden>
+  <p class="hint">Watch and ask Claude: tell Claude what to change, then tap Preview to watch the new version here. Tap Final export only once, at the very end.</p>
+  <p id="rmoff" class="hint bad" hidden>Remotion is not set up on this laptop yet.</p>
+  <div id="rmbox" class="card" hidden>
+    <select id="rmcomp" aria-label="Which video"></select>
+    <div class="row">
+      <button id="rmprev" type="button" class="primary">Preview (small, fast)</button>
+      <button id="rmfinal" type="button">Final export</button>
+    </div>
+    <progress id="rmbar" max="100" value="0" hidden></progress>
+    <p id="rmstatus" class="hint small-hint" role="status"></p>
+    <button id="rmstop" type="button" class="danger" hidden>Stop</button>
+  </div>
+  <h2 class="sect">Remotion videos</h2>
+  <p class="hint small-hint">Videos you add from your phone (Projects tab, Add video) can be used by Claude in Remotion.</p>
+  <div id="rmlist"></div>
+</div>
+
 <input id="shotfile" type="file" accept="image/png,image/jpeg,image/webp,application/zip,.png,.jpg,.jpeg,.webp,.zip" multiple hidden>
 <input id="vfile" type="file" accept="video/*,.mp4,.mov,.m4v,.mkv,.webm,.3gp,.avi" multiple hidden>
 <script src="app.js"></script>
@@ -278,5 +297,6 @@
 <script src="graphics.js"></script>
 <script src="projects.js"></script>
 <script src="sync.js"></script>
+<script src="remotion.js"></script>
 </body>
 </html>

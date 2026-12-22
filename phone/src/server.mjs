@@ -108,7 +108,7 @@ function readBody(req, limit = MAX_BODY) {
   })
 }
 
-export function createApp({ fetchPic = fetch, config, auth, vibe, laptop = readLaptop, sync = null, invite = null, shots = null, uploads = null, exports = null, projects = null, library = null, queue = null, uploadsDir = '', log = () => {} }) {
+export function createApp({ fetchPic = fetch, config, auth, vibe, laptop = readLaptop, sync = null, invite = null, shots = null, uploads = null, exports = null, projects = null, library = null, queue = null, remotion = null, uploadsDir = '', log = () => {} }) {
   const files = pageFiles()
   /** The saved report of an uploaded video: the id remembered when it was analysed, or (for older ones) the id its file would have. */
   function reportIdFor(u) {
@@ -426,6 +426,18 @@ export function createApp({ fetchPic = fetch, config, auth, vibe, laptop = readL
             return send(res, 200, { files: pr ? exports.forProject(pr.id, `${slug(pr.name)}-reel`) : [] }) // each project has its own exports
           }
           return send(res, 200, { files: body.scope === 'graphics' ? exports.others() : exports.list() })
+        case '/api/remotion/state':
+          if (!remotion) return send(res, 404, { error: 'Not available.' })
+          return send(res, 200, { available: remotion.available(), comps: remotion.comps(), job: remotion.current() })
+        case '/api/remotion/render': {
+          if (!remotion) return send(res, 404, { error: 'Not available.' })
+          const r = remotion.start(body.comp, body.mode)
+          log(r.error ? `remotion refused: ${r.error}\n` : `remotion ${body.comp} ${body.mode}\n`)
+          return send(res, r.error ? 400 : 200, r)
+        }
+        case '/api/remotion/stop':
+          if (!remotion) return send(res, 404, { error: 'Not available.' })
+          return send(res, 200, remotion.stop())
         case '/api/exports/delete': {
           const ok = Boolean(exports?.remove(body.name))
           if (ok) log(`export deleted ${body.name}\n`)

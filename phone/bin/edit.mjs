@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Starts the Vibe Edit phone page. Exit 0 = another copy already runs (stop).
 import { existsSync } from 'node:fs'
-import { networkInterfaces } from 'node:os'
+import { homedir, networkInterfaces } from 'node:os'
+import { createRemotion } from '../src/remotion.mjs'
 import { listAddresses, phoneUrl } from '../src/net.mjs'
 import { createSync } from '../src/sync.mjs'
 import { dirname, join } from 'node:path'
@@ -36,6 +37,8 @@ const queue = createQueue({ vibe, uploads, statePath: join(uploadDir, 'queue.jso
 const exports = createExports({ dir: join(projectDir, 'exports') })
 const shots = createShots({ dir: join(uploadDir, 'shots') })
 const auth = createAuth({ file: paths.phones })
+// Remotion tab: start a preview/final render of a video in the Remotion project (see src/remotion.mjs). Studio itself is never exposed.
+const remotion = createRemotion({ dir: config.remotionDir || join(homedir(), 'Documents', 'VibeEdit', 'Remotion', 'my-video'), exportsDir: join(projectDir, 'exports'), uploads, log })
 // Sync from another laptop (your own, over Tailscale; see src/sync.mjs): what is shared lives in these folders on this laptop.
 const sync = createSync({
   roots: { raw: uploadDir, out: vibe.outDir(), exports: join(projectDir, 'exports'), projects: library.base },
@@ -50,7 +53,7 @@ const invite = (label) => {
   if (!phoneUrl(addresses, config.port, 'x', config.allow)) throw new Error('No Tailscale address found. Open the Tailscale app, sign in, and try again.')
   return phoneUrl(addresses, config.port, auth.add(label).key, config.allow)
 }
-const server = createApp({ config, auth, vibe, sync, invite, shots, uploads, exports, projects, library, queue, uploadsDir: uploadDir, log })
+const server = createApp({ config, auth, vibe, sync, invite, shots, uploads, exports, projects, library, queue, remotion, uploadsDir: uploadDir, log })
 server.on('error', (err) => {
   if (err.code === 'EADDRINUSE') process.exit(0)
   log(`server error: ${err.message}\n`)

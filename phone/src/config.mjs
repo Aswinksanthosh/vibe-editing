@@ -10,6 +10,7 @@ export const defaults = () => ({
   videoFolders: [], // optional EXTRA folders whose videos are also offered in every project (empty by default)
   maxUploadMB: 4096, // the biggest video the phone may upload
   videoHosts: [], // sites a phone may send links from; empty = the built-in list (Instagram, YouTube, TikTok ...)
+  remotionDir: '', // the Remotion project folder (Remotion tab); empty = Documents\\VibeEdit\\Remotion\\my-video
 })
 
 /** Settings with safe values: anything missing or odd falls back to the default. */
@@ -26,6 +27,7 @@ export function normalizeConfig(raw) {
     videoFolders: Array.isArray(c.videoFolders) ? c.videoFolders.filter((f) => typeof f === 'string' && f.trim()).map((f) => f.trim()).slice(0, 10) : [],
     maxUploadMB: Number.isInteger(c.maxUploadMB) && c.maxUploadMB >= 1 && c.maxUploadMB <= 102400 ? c.maxUploadMB : d.maxUploadMB,
     videoHosts: Array.isArray(c.videoHosts) ? c.videoHosts.filter((h) => typeof h === 'string' && /^[a-z0-9.-]+$/i.test(h)) : [],
+    remotionDir: typeof c.remotionDir === 'string' ? c.remotionDir.trim() : '',
   }
 }
 
