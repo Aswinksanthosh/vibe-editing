@@ -283,12 +283,17 @@
     <p id="rmstatus" class="hint small-hint" role="status"></p>
     <button id="rmstop" type="button" class="danger" hidden>Stop</button>
   </div>
+  <h2 class="sect">Your clips</h2>
+  <button id="rmadd" type="button" class="primary wide">Add a video from phone</button>
+  <div id="rmup"></div>
+  <p class="hint small-hint">Videos you add here (or in the Projects tab) can be used by Claude in Remotion. Tell Claude the clip's name from this list.</p>
+  <ul id="rmclips" class="steps"></ul>
   <h2 class="sect">Remotion videos</h2>
-  <p class="hint small-hint">Videos you add from your phone (Projects tab, Add video) can be used by Claude in Remotion.</p>
   <div id="rmlist"></div>
 </div>
 
 <input id="shotfile" type="file" accept="image/png,image/jpeg,image/webp,application/zip,.png,.jpg,.jpeg,.webp,.zip" multiple hidden>
+<input id="rmfile" type="file" accept="video/*,.mp4,.mov,.m4v,.mkv,.webm,.3gp,.avi" multiple hidden>
 <input id="vfile" type="file" accept="video/*,.mp4,.mov,.m4v,.mkv,.webm,.3gp,.avi" multiple hidden>
 <script src="app.js"></script>
 <script src="loading.js"></script>

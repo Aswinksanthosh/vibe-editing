@@ -44,6 +44,8 @@ async function rmPoll() {
       sel.replaceChildren(...s.comps.map((c) => Object.assign(document.createElement('option'), { value: c, textContent: c })))
     }
     rmPaint(s)
+    const list = $('rmclips')
+    list.replaceChildren(...(s.clips.length ? s.clips : ['No clips yet. Tap "Add a video from phone".']).map((n) => Object.assign(document.createElement('li'), { textContent: n })))
     if (s.job?.state === 'running') rmTimer = setTimeout(rmPoll, 2000)
     else rmFiles()
   } catch (e) {
@@ -71,5 +73,11 @@ $('rmstop').addEventListener('click', async () => {
     rmSay(e.message, true)
   }
   rmPoll()
+})
+$('rmadd').addEventListener('click', () => $('rmfile').click())
+$('rmfile').addEventListener('change', () => {
+  const files = [...$('rmfile').files]
+  $('rmfile').value = ''
+  if (files.length) uploadFiles(files, '', rmPoll, $('rmup'))
 })
 registerTab('remotion', rmPoll)

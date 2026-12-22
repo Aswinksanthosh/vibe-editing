@@ -428,7 +428,7 @@ export function createApp({ fetchPic = fetch, config, auth, vibe, laptop = readL
           return send(res, 200, { files: body.scope === 'graphics' ? exports.others() : exports.list() })
         case '/api/remotion/state':
           if (!remotion) return send(res, 404, { error: 'Not available.' })
-          return send(res, 200, { available: remotion.available(), comps: remotion.comps(), job: remotion.current() })
+          return send(res, 200, { available: remotion.available(), comps: remotion.comps(), clips: remotion.available() ? remotion.syncClips() : [], job: remotion.current() })
         case '/api/remotion/render': {
           if (!remotion) return send(res, 404, { error: 'Not available.' })
           const r = remotion.start(body.comp, body.mode)

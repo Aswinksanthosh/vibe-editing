@@ -2,7 +2,7 @@
 // Uploading videos from this phone in 8 MB pieces; resumes after a dropped connection. Shares app.js names.
 let uploading = Promise.resolve()
 
-async function uploadOne(file, project) {
+async function uploadOne(file, project, box = $('vup')) {
   const row = document.createElement('div')
   row.className = 'card up'
   const title = document.createElement('div')
@@ -17,7 +17,7 @@ async function uploadOne(file, project) {
   cancel.className = 'danger small'
   cancel.textContent = 'Cancel'
   row.append(title, bar, note, cancel)
-  $('vup').append(row)
+  box.append(row)
   let cancelled = false
   let abort = new AbortController()
   cancel.addEventListener('click', () => {
@@ -73,6 +73,6 @@ async function uploadOne(file, project) {
 }
 
 /** Uploads one after another into `project` ('' = Unsorted); calls onDone() after each. */
-function uploadFiles(list, project, onDone) {
-  for (const f of list) uploading = uploading.then(() => uploadOne(f, project)).then(() => onDone?.())
+function uploadFiles(list, project, onDone, box = $('vup')) {
+  for (const f of list) uploading = uploading.then(() => uploadOne(f, project, box)).then(() => onDone?.())
 }
